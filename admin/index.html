@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>주보 올리기 | 삼봉감리교회</title>
+<link rel="icon" href="../img/icon.svg">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+body{background:var(--mist);padding-bottom:0}
+.a-h{background:#fff;border-bottom:1px solid var(--line)}
+.a-h .wrap{display:flex;align-items:center;gap:20px;min-height:84px;flex-wrap:wrap}
+.a-h h1{font-size:1.5rem;letter-spacing:-.035em;font-weight:750;color:var(--ink)}
+.a-h p{color:var(--muted)}
+.a-h .brand{margin-right:auto}
+.a-g{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:clamp(28px,4vw,64px);align-items:start;padding-block:clamp(28px,4vw,56px) 96px}
+.st{background:#fff;padding:clamp(24px,3vw,44px);margin-bottom:20px}
+.st h2{font-size:clamp(1.5rem,2.2vw,1.9rem);letter-spacing:-.04em}
+.st>p{margin-top:.6em;color:var(--text)}
+.drop{margin-top:22px;border:2px dashed #9DB6B6;padding:28px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;background:#fff}
+.drop.over{background:#EAF2F1;border-color:var(--teal)}
+.drop p{flex:1 1 100%;color:var(--muted)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:26px}
+.fg{border-top:2px solid var(--ink);padding:18px 0 26px}
+.fg h3{font-size:1.2rem;margin-bottom:12px}
+label.f{display:block;margin-top:12px;font-weight:650;color:var(--ink);font-size:1.05rem}
+input[type=text],input[type=password],input[type=date],input[type=time],textarea{display:block;width:100%;margin-top:6px;border:1.5px solid #8FA6A8;background:#fff;color:var(--ink);font:inherit;font-size:1.1rem;padding:.62em .7em;border-radius:0}
+textarea{min-height:84px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--ink)}
+.auto{background:#FFF6E2!important}
+.bad{border-color:#A8321F!important;background:#FFF1EE!important}
+.why{display:block;color:#A8321F;font-weight:650;font-size:1rem;margin-top:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lines{border-top:2px solid var(--ink);max-height:980px;overflow:auto}
+.lines h3{font-size:1.2rem;padding:18px 0 6px}
+.lines p.none{color:var(--muted);padding:10px 0}
+.lines button{display:block;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:1.05rem;line-height:1.5;color:var(--ink);background:#fff}
+.lines button:hover,.lines button:focus-visible{background:#EAF2F1}
+.lines button.stop{background:#FFE9BD;color:#5B4410;cursor:not-allowed}
+.lines button.stop small{display:block;font-weight:700}
+.lines button.used{color:#6E8284}
+.ck{list-style:none;margin:22px 0 0;border-top:2px solid var(--ink)}
+.ck li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.ck svg{width:26px;height:26px;margin-top:2px}
+.ck li.no{color:#A8321F;font-weight:650}
+.ok{display:flex;gap:14px;align-items:flex-start;margin-top:22px;font-weight:650;color:var(--ink);cursor:pointer}
+.ok input{width:28px;height:28px;flex:none;accent-color:#155B6B;margin-top:1px}
+.btn[disabled]{background:#C9D3D4;color:#5E7072;cursor:not-allowed}
+.pv{position:sticky;top:20px}
+.pv h2{font-size:1.25rem}
+.pv .fr{margin-top:14px;width:390px;max-width:100%;height:760px;background:#fff;border:1px solid #B9C8C9;overflow:hidden}
+.pv iframe{width:390px;height:760px;border:0;display:block}
+.demo{background:#0C2E37;color:#fff}
+.demo .wrap{padding-block:14px}
+.msg{margin-top:18px;font-weight:650;color:var(--ink)}
+.done{display:none;background:#0C2E37;color:#fff;padding:26px 28px;margin-top:22px}
+.done.on{display:block}
+.done h3{color:#fff;font-size:1.35rem}.done p{margin-top:.5em;color:#D7E4E5}
+.done .btn{background:#fff;color:var(--ink);margin-top:16px}
+@media(max-width:1180px){.a-g{grid-template-columns:1fr}.pv{position:static}}
+@media(max-width:760px){.fields{grid-template-columns:1fr}.lines{max-height:420px}}
+</style>
+</head>
+<body>
+<div class="demo" id="mode"><div class="wrap">연습용 화면입니다. 여기서 올려도 실제 홈페이지에는 나가지 않고, 이 창의 미리보기에만 보입니다.</div></div>
+<header class="a-h"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 100 79" aria-hidden="true"><path d="M0 79V58.5L30 27.5q2.6-2.6 5.2 0L38 30 24 79Z" fill="#8FC0BE"/><path d="M27.5 79 41 30.5 64.5 4.6Q75-6.4 82.5 8.6L93 79Z" fill="#155B6B"/><path d="M95.6 79 91.4 50.6q-.5-4 3-4.2 3.600-.2 4.100 3.600L100 79Z" fill="#8FC0BE"/></svg><span><small>기독교대한감리회</small>삼봉감리교회</span></a><h1>주보 올리기</h1><p>매주 토요일, 주보가 완성되면 한 번</p></div></header>
+<main class="wrap a-g">
+<div>
+<section class="st"><h2>1. 주보 PDF를 넣어 주세요</h2><p>PDF는 이 컴퓨터 안에서만 읽습니다. 홈페이지로 나가는 것은 2번 칸에 적힌 글자뿐입니다. PDF가 없으면 칸에 바로 쓰셔도 됩니다.</p>
+<div class="drop" id="drop"><input type="file" id="file" accept="application/pdf" hidden><button type="button" class="btn" id="pick">PDF 고르기</button><button type="button" class="btn line" id="sample">연습용 주보로 해 보기</button><p id="fs" role="status">아직 넣은 파일이 없습니다.</p></div></section>
+<section class="st"><h2>2. 칸을 채워 주세요</h2><p>칸을 먼저 누르고 오른쪽 글줄을 누르면 그 칸에 들어갑니다. 연한 노란색 칸은 주보에서 찾아 넣은 글자이니 맞는지 봐 주세요.</p>
+<div class="fields"><form id="form" autocomplete="off">
+<div class="fg"><h3>주보 날짜</h3><label class="f">주일 날짜<input type="date" name="source"></label></div>
+<div class="fg"><h3>주일 말씀</h3><label class="f">설교 제목<input type="text" name="s_title"></label><label class="f">성경 본문<input type="text" name="s_text" placeholder="예: 마태복음 1장 22~25절"></label><label class="f">설교자<input type="text" name="s_by" placeholder="예: 김성선 목사"></label></div>
+<div class="fg"><h3>수요일 말씀</h3><label class="f">설교 제목<input type="text" name="w_title"></label><label class="f">성경 본문<input type="text" name="w_text"></label><label class="f">설교자<input type="text" name="w_by"></label></div>
+<div class="fg"><h3>알림</h3><label class="f">제목<input type="text" name="n_title"></label><label class="f">내용<textarea name="n_body"></textarea></label></div>
+<div class="fg"><h3>특별 예배</h3><p class="small">평소와 시간이 다른 예배가 있을 때만 씁니다.</p><div class="row2"><label class="f">날짜<input type="date" name="x_date"></label><label class="f">시각<input type="time" name="x_time"></label></div><label class="f">예배 이름<input type="text" name="x_name"></label><label class="f">안내<input type="text" name="x_note"></label></div>
+</form>
+<div class="lines" id="lines" aria-live="polite"><h3>주보에서 읽은 글자</h3><p class="none">PDF를 넣으면 여기에 글줄이 나옵니다. 휴대전화 번호, 아픈 분 소식, 헌금, 교인 이름이 든 줄은 노란색으로 막아 둡니다.</p></div></div></section>
+<section class="st"><h2>3. 확인하고 올리기</h2><p>아래 다섯 가지가 모두 통과해야 올리기 단추가 켜집니다.</p>
+<ul class="ck" id="ck"></ul>
+<label class="ok"><input type="checkbox" id="eye"><span>칸에 적힌 글자를 눈으로 읽고, 나가도 되는 내용인지 확인했습니다.</span></label>
+<div class="row2" style="max-width:700px"><label class="f">확인한 사람<input type="text" id="who" placeholder="이름" autocomplete="name"></label><label class="f" id="keyf" hidden>올리기 비밀번호<input type="password" id="key" autocomplete="current-password"></label></div>
+<div class="btns"><button type="button" class="btn" id="up" disabled>홈페이지에 올리기</button><button type="button" class="btn line" id="undo">지난주 내용으로 되돌리기</button><button type="button" class="btn line" id="dl" disabled>파일로 내려받기</button></div>
+<p class="msg" id="msg" role="status"></p>
+<div class="done" id="done"><h3 id="doneh">미리보기에 올렸습니다</h3><p id="donep"></p><a class="btn" id="golink" href="../index.html" target="_blank">첫 화면에서 보기</a></div></section>
+</div>
+<aside class="pv"><h2>휴대폰에서 이렇게 보입니다</h2><div class="fr"><iframe id="pv" title="홈페이지 미리보기" ></iframe></div></aside>
+</main>
+<script src="../data/site.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="sample.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},F=$('#form'),NAMES=['source','s_title','s_text','s_by','w_title','w_text','w_by','n_title','n_body','x_date','x_time','x_name','x_note'];
+var BASE=JSON.parse(JSON.stringify(window.SB)),cur=null,API=BASE.api||'',busy=false;
+/* ---------- 나가면 안 되는 글자 ---------- */
+var RULES=[
+ ['휴대전화 번호나 계좌번호 없음','전화번호나 계좌번호가 있습니다',function(t){return /01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/.test(t)||/\d{6}-[1-4]\d{6}/.test(t)||(/\d{2,6}-\d{2,6}-\d{2,8}/.test(t)&&!/041-35\d-\d{4}/.test(t))}],
+ ['환우·장례 소식 없음','아픈 분이나 장례 소식입니다',function(t){return /환우|입원|퇴원|수술|투병|항암|요양|병원|쾌유|치료|별세|소천|장례|발인|빈소|부고|유가족/.test(t)}],
+ ['헌금·예물 내용 없음','헌금이나 예물 내용입니다',function(t){return /헌금|십일조|예물|봉헌자|헌신자 명단|구좌|계좌/.test(t)}],
+ ['교인·선교사 이름 없음','교인이나 선교사 이름입니다',function(t){return /[가-힣]{2,4}\s*(집사|권사|장로|성도|속장|선교사|학생|어린이|청년)(님|\b|[\s,.)·]|$)/.test(t)&&!/^(원로)?장로\s*회?$/.test(t)}],
+ ['성경 본문을 통째로 옮기지 않음','길어서 막았습니다. 성경은 장과 절만 적어 주세요',function(t){return t.replace(/\s/g,'').length>110}]
+];
+function hit(t){var r=[];RULES.forEach(function(x,i){if(x[2](t))r.push(i)});return r}
+/* ---------- 칸 ---------- */
+F.addEventListener('focusin',function(e){if(e.target.name)cur=e.target});
+F.addEventListener('input',function(e){e.target.classList.remove('auto');e.target.dataset.typed=1;$('#done').classList.remove('on');check();later()});
+function val(n){return (F.elements[n].value||'').trim()}
+function put(n,v,auto){var e=F.elements[n];if(!v)return;e.value=v;e.classList.toggle('auto',!!auto)}
+function fill(w,sp){put('source',w.source);put('s_title',w.sermon.title);put('s_text',w.sermon.text);put('s_by',w.sermon.by);if(w.wed){put('w_title',w.wed.title);put('w_text',w.wed.text);put('w_by',w.wed.by)}
+ if(w.news&&w.news[0]){put('n_title',w.news[0].t);put('n_body',w.news[0].p)}}
+/* ---------- 확인표 ---------- */
+var OK='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14l6 6L22 6" fill="none" stroke="#155B6B" stroke-width="3.4"/></svg>',NO='<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6l14 14M20 6L6 20" fill="none" stroke="#A8321F" stroke-width="3.4"/></svg>';
+function check(){var bad={};NAMES.forEach(function(n){var e=F.elements[n];if(e.type==='date'||e.type==='time')return;var r=hit(e.value);var by=/_by$/.test(n);if(by)r=r.filter(function(i){return i!==3});e.classList.toggle('bad',r.length>0);var w=e.nextElementSibling;if(w&&w.className==='why')w.remove();if(r.length){var s=document.createElement('span');s.className='why';s.textContent=RULES[r[0]][1];e.after(s)}r.forEach(function(i){bad[i]=1})});
+ $('#ck').innerHTML=RULES.map(function(x,i){return'<li class="'+(bad[i]?'no':'')+'">'+(bad[i]?NO:OK)+'<span>'+(bad[i]?x[1]:x[0])+'</span></li>'}).join('');
+ var need=!val('source')||!val('s_title')||!val('s_text');var off=Object.keys(bad).length||need||!$('#eye').checked||!$('#who').value.trim();$('#dl').disabled=!!off;var nokey=API&&!$('#key').value;$('#up').disabled=!!off||!!nokey||busy;
+ $('#msg').textContent=Object.keys(bad).length?'빨간 칸을 고쳐야 올릴 수 있습니다.':need?'날짜와 주일 말씀 제목, 본문은 꼭 있어야 합니다.':off?'확인 표시와 확인한 사람 이름을 적으면 단추가 켜집니다.':nokey?'올리기 비밀번호를 넣으면 단추가 켜집니다.':'올릴 준비가 됐습니다.';return!off&&!nokey}
+$('#eye').addEventListener('change',check);$('#who').addEventListener('input',check);$('#key').addEventListener('input',check);
+/* ---------- 미리보기 ---------- */
+function data(){var sp=BASE.special.slice();if(val('x_date')&&val('x_name'))sp=sp.filter(function(x){return x.date!==val('x_date')}).concat([{date:val('x_date'),t:val('x_time'),n:val('x_name'),note:val('x_note')}]).sort(function(a,b){return a.date<b.date?-1:1});
+ return{source:val('source')||BASE.week.source,sermon:{title:val('s_title'),text:val('s_text'),by:val('s_by')},wed:{title:val('w_title'),text:val('w_text'),by:val('w_by')},news:val('n_title')?[{t:val('n_title'),p:val('n_body')}]:[],special:sp}}
+var tm;function later(){clearTimeout(tm);tm=setTimeout(show,700)}
+function url(p){return'../'+p+'?preview&novid&at=week&d='+encodeURIComponent(JSON.stringify(data()))}
+function show(){$('#pv').src=url('news.html');$('#golink').href=url('index.html')}
+function now(d){return(d||new Date()).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}
+function pack(){var d=data();return{week:{source:d.source,sermon:d.sermon,wed:d.wed,news:d.news},special:d.special,by:$('#who').value.trim()}}
+function call(p,b){return fetch(p,{method:'POST',headers:{'Content-Type':'application/json','x-sb-key':encodeURIComponent($('#key').value)},body:b?JSON.stringify(b):''}).then(function(r){return r.json().catch(function(){return{error:'서버 답을 읽지 못했습니다'}}).then(function(j){j.status=r.status;return j})},function(){return{error:'인터넷 연결을 확인해 주세요. 아직 올라가지 않았습니다'}})}
+function fin(h,p,url0){$('#doneh').textContent=h;$('#donep').textContent=p;if(url0)$('#golink').href=url0;$('#done').classList.add('on')}
+$('#up').addEventListener('click',function(){if(!check())return;show();$('#done').classList.remove('on');
+ if(!API){fin('미리보기에 올렸습니다',$('#who').value.trim()+' 님이 '+now()+'에 확인했습니다. 실제 홈페이지에는 아직 나가지 않았습니다.');return}
+ busy=true;check();$('#msg').textContent='올리는 중입니다.';call(API,pack()).then(function(j){busy=false;check();if(!j.ok){$('#msg').textContent='올리지 못했습니다. '+j.error+'.';if(j.field&&F.elements[j.field])F.elements[j.field].focus();return}
+  BASE.week=pack().week;BASE.special=pack().special;$('#msg').textContent='';fin('홈페이지에 올라갔습니다',$('#who').value.trim()+' 님이 '+now(new Date(j.at))+'에 올렸습니다. 1분 안에 모든 화면에 보입니다.'+(j.back?' 잘못 올렸으면 바로 앞 내용으로 되돌릴 수 있습니다.':''),'../news.html#week')})});
+/* 서버 없이 쓰는 길: 확인을 마친 자료를 파일로 받아 data/site.js와 바꾼다 */
+$('#dl').addEventListener('click',function(){var d=pack(),o=JSON.parse(JSON.stringify(window.SB));o.week=d.week;o.special=d.special;var t='/* 삼봉감리교회 홈페이지 자료\n   '+d.week.source+' 주보, 확인한 사람 '+d.by+', 만든 때 '+now()+'\n   이 파일을 홈페이지 폴더의 data/site.js와 바꾸면 됩니다 */\nwindow.SB='+JSON.stringify(o,null,1)+';\n',a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='site.js';document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000);$('#msg').textContent='site.js 파일을 내려받았습니다. 홈페이지 폴더의 data/site.js와 바꾸면 반영됩니다.'});
+function reset(){F.reset();NAMES.forEach(function(k){delete F.elements[k].dataset.typed});fill(BASE.week);[].forEach.call(F.elements,function(e){e.classList.remove('auto')});check();show()}
+$('#undo').addEventListener('click',function(){$('#done').classList.remove('on');if(!API){reset();return}
+ if(!$('#key').value){$('#msg').textContent='올리기 비밀번호를 먼저 넣어 주세요.';$('#key').focus();return}
+ if(!confirm('홈페이지를 바로 앞에 올린 내용으로 되돌립니다. 계속할까요?'))return;
+ call('/api/undo').then(function(j){if(!j.ok){$('#msg').textContent='되돌리지 못했습니다. '+j.error+'.';return}BASE.week=j.week;BASE.special=j.special;reset();fin('지난 내용으로 되돌렸습니다',now()+'에 되돌렸습니다. 1분 안에 모든 화면에 보입니다.','../news.html#week')})});
+if(API){$('#mode').querySelector('.wrap').textContent='실제 홈페이지에 올라가는 화면입니다. 올리면 누구나 볼 수 있습니다.';$('#keyf').hidden=false;$('#undo').textContent='바로 앞 내용으로 되돌리기';
+ fetch(API,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.week)return;BASE.week=j.week;if(j.special)BASE.special=j.special;if(!NAMES.some(function(k){return F.elements[k].dataset.typed}))reset()}).catch(function(){})}
+/* ---------- PDF 읽기: 이 컴퓨터 안에서만 ---------- */
+var BK='창세기|출애굽기|레위기|민수기|신명기|여호수아|사사기|룻기|사무엘상|사무엘하|열왕기상|열왕기하|역대상|역대하|에스라|느헤미야|에스더|욥기|시편|잠언|전도서|아가|이사야|예레미야애가|예레미야|에스겔|다니엘|호세아|요엘|아모스|오바댜|요나|미가|나훔|하박국|스바냐|학개|스가랴|말라기|마태복음|마가복음|누가복음|요한복음|사도행전|로마서|고린도전서|고린도후서|갈라디아서|에베소서|빌립보서|골로새서|데살로니가전서|데살로니가후서|디모데전서|디모데후서|디도서|빌레몬서|히브리서|야고보서|베드로전서|베드로후서|요한일서|요한이서|요한삼서|유다서|요한계시록';
+var REF=new RegExp('('+BK+')\\s*(\\d+)\\s*[:장편]\\s*(\\d+)(?:\\s*[~\\-–]\\s*(\\d+))?\\s*절?');
+function ref(t){var m=REF.exec(t);if(!m)return'';return m[1]+' '+m[2]+(m[1]==='시편'?'편':'장')+' '+m[3]+(m[4]?'~'+m[4]:'')+'절'}
+var WHO=/([가-힣]{2,4})\s*(감독|목사|전도사)/;
+function group(items){var L=[];items.map(function(i){return{str:i.str.replace(/[\u0000-\u001f\u00a0\u200b]+/g,' '),transform:i.transform,width:i.width,height:i.height}}).filter(function(i){return i.str.trim()}).forEach(function(i){var h=Math.hypot(i.transform[2],i.transform[3])||i.height||10,x=i.transform[4],y=i.transform[5],r=L.find(function(l){return Math.abs(l.y-y)<Math.max(3,h*.45)});if(!r){r={y:y,s:[]};L.push(r)}r.s.push({x:x,w:i.width,h:h,t:i.str})});
+ L.sort(function(a,b){return b.y-a.y});return L.map(function(l){l.s.sort(function(a,b){return a.x-b.x});var out=[],c=null;l.s.forEach(function(s){if(c&&s.x-(c.x+c.w)<Math.max(9,s.h*1.6)){c.t+=(s.x-(c.x+c.w)>s.h*.18?' ':'')+s.t;c.w=s.x+s.w-c.x}else{c={x:s.x,w:s.w,h:s.h,t:s.t};out.push(c)}});return out.map(function(c){return c.t.replace(/\s+/g,' ').trim()}).filter(Boolean)})}
+function read(buf,name){if(!window.pdfjsLib){$('#fs').textContent='글자 읽기 도구를 불러오지 못했습니다. 칸에 바로 써 주세요.';return}
+ pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';$('#fs').textContent=name+' 읽는 중';
+ pdfjsLib.getDocument({data:buf,cMapUrl:'vendor/cmaps/',cMapPacked:true}).promise.then(function(d){var ps=[];for(var i=1;i<=d.numPages;i++)ps.push(d.getPage(i).then(function(p){return p.getTextContent()}).then(function(c){return group(c.items)}));return Promise.all(ps)}).then(function(pages){
+  var n=0,box=$('#lines');box.innerHTML='<h3>주보에서 읽은 글자</h3>';pages.forEach(function(rows,pi){rows.forEach(function(r){r.forEach(function(t){if(t.length<2)return;n++;var b=document.createElement('button');b.type='button';b.textContent=t;var h=hit(t);var own=WHO.test(t)&&h.length===1&&h[0]===3;if(h.length&&!own){b.className='stop';b.setAttribute('aria-disabled','true');var s=document.createElement('small');s.textContent=RULES[h[0]][1];b.append(s)}else b.addEventListener('click',function(){if(!cur){$('#msg').textContent='먼저 왼쪽 칸을 눌러 주세요.';F.elements.s_title.focus();return}cur.value=t;cur.classList.remove('auto');b.classList.add('used');cur.focus();check();later()});box.append(b)})})});
+  if(!n){$('#fs').textContent=name+': 글자를 찾지 못했습니다. 그림으로 저장한 PDF 같습니다. 칸에 바로 써 주세요.';box.innerHTML+='<p class="none">읽은 글자가 없습니다.</p>';return}
+  var g=guess(pages);$('#fs').textContent=name+': 글줄 '+n+'개를 읽었고, 칸 '+g+'개를 채웠습니다. 노란 칸이 맞는지 봐 주세요.';$('#done').classList.remove('on');check();show()
+ }).catch(function(e){$('#fs').textContent='이 PDF는 읽지 못했습니다. 칸에 바로 써 주세요. ('+String(e&&e.message||e).slice(0,60)+')'})}
+/* 주보에서 날짜, 메시지 줄, 본문, 설교자를 찾는다. 틀릴 수 있어 노란색으로 표시한다 */
+function guess(pages){var rows=[];pages.forEach(function(p){p.forEach(function(r){rows.push(r)})});var n=0,keep={},set=function(k,v){if(v&&!(k in keep)){put(k,v,true);n++}};
+ NAMES.forEach(function(k){if(F.elements[k].dataset.typed)keep[k]=F.elements[k].value});F.reset();Object.keys(keep).forEach(function(k){F.elements[k].value=keep[k]});var all=rows.map(function(r){return r.join('  ')});
+ for(var i=0;i<all.length;i++){var m=/(20\d\d)\s*[년.\-\/]\s*(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})/.exec(all[i]);if(m){set('source',m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2));break}}
+ var wi=all.findIndex(function(t){return/수요/.test(t)&&/예배|기도/.test(t)&&!/\d{1,2}:\d{2}/.test(t)});if(wi<0)wi=all.length;
+ var take=function(a,b,px){var R=rows.slice(a,b),mi=R.findIndex(function(r){return r.some(function(t){return/^(메\s*시\s*지|설\s*교|말\s*씀\s*선\s*포)/.test(t)})});
+  if(mi>=0){var r=R[mi].map(function(t){return t.replace(/^(메\s*시\s*지|설\s*교|말\s*씀\s*선\s*포)\s*/,'').replace(/[·.…]{3,}/g,' ').trim()}).filter(Boolean),who='',ti='';r.forEach(function(t){var w=WHO.exec(t);if(w){who=w[1]+' '+w[2];t=t.replace(WHO,'').trim()}t=t.replace(/^[“"‘']|[”"’']$/g,'').trim();if(t&&!ref(t)&&!ti)ti=t});set(px+'title',ti);set(px+'by',who)}
+  var rf='';for(var j=0;j<R.length;j++){var s=R[j].join(' ');if(/봉독|본문|메\s*시\s*지|설\s*교/.test(s)&&ref(s)){rf=ref(s);break}}set(px+'text',rf)};
+ take(0,wi,'s_');take(wi,all.length,'w_');return n}
+function file(f){if(!f)return;if(!/pdf$/i.test(f.name)){$('#fs').textContent='PDF 파일만 넣을 수 있습니다.';return}f.arrayBuffer().then(function(b){read(new Uint8Array(b),f.name)})}
+$('#pick').addEventListener('click',function(){$('#file').click()});$('#file').addEventListener('change',function(){file(this.files[0])});
+$('#sample').addEventListener('click',function(){var b=atob(window.SAMPLE_PDF||''),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);read(u,'연습용 주보')});
+var dr=$('#drop');['dragover','dragenter'].forEach(function(e){dr.addEventListener(e,function(x){x.preventDefault();dr.classList.add('over')})});['dragleave','drop'].forEach(function(e){dr.addEventListener(e,function(x){x.preventDefault();dr.classList.remove('over')})});dr.addEventListener('drop',function(x){file(x.dataTransfer.files[0])});
+fill(BASE.week);check();show();
+})();
+</script>
+</body>
+</html>
